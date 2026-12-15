@@ -130,8 +130,36 @@
         </div>
         <div class="install-grid">
           <div class="code-panel">
-            <p class="code-label">Package manager</p>
-            <pre><code>bun add @lumbre-ui/tokens @lumbre-ui/components</code></pre>
+            <div class="code-tabs" role="tablist" aria-label="Package manager">
+              <button
+                type="button"
+                class="code-tab"
+                role="tab"
+                id="pm-tab-bun"
+                aria-controls="pm-panel-bun"
+                aria-selected="true"
+                tabindex="0"
+              >
+                Bun
+              </button>
+              <button
+                type="button"
+                class="code-tab"
+                role="tab"
+                id="pm-tab-npm"
+                aria-controls="pm-panel-npm"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                npm
+              </button>
+            </div>
+            <div role="tabpanel" id="pm-panel-bun" aria-labelledby="pm-tab-bun">
+              <pre><code>bun add @lumbre-ui/tokens @lumbre-ui/components</code></pre>
+            </div>
+            <div role="tabpanel" id="pm-panel-npm" aria-labelledby="pm-tab-npm" hidden>
+              <pre><code>npm install @lumbre-ui/tokens @lumbre-ui/components</code></pre>
+            </div>
           </div>
           <div class="code-panel">
             <p class="code-label">Register the component</p>
@@ -234,5 +262,51 @@ import '@lumbre-ui/components/button';</code></pre>
         <a href="https://github.com/lumbre-ui/lumbre-ui/blob/main/PLAN.md">Roadmap</a>
       </nav>
     </footer>
+
+    <script>
+      for (const tablist of document.querySelectorAll('.code-tabs')) {
+        const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+        const panelFor = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
+        const activate = (index, focus = false) => {
+          tabs.forEach((tab, position) => {
+            const selected = position === index;
+            tab.setAttribute('aria-selected', String(selected));
+            tab.tabIndex = selected ? 0 : -1;
+            const panel = panelFor(tab);
+            if (panel) panel.hidden = !selected;
+          });
+          if (focus) tabs[index]?.focus();
+        };
+        tablist.addEventListener('click', (event) => {
+          const tab = event.target.closest('[role="tab"]');
+          if (tab) activate(tabs.indexOf(tab));
+        });
+        tablist.addEventListener('keydown', (event) => {
+          const tab = event.target.closest('[role="tab"]');
+          if (!tab) return;
+          const current = tabs.indexOf(tab);
+          const rtl = getComputedStyle(tablist).direction === 'rtl';
+          let next;
+          switch (event.key) {
+            case 'ArrowRight':
+              next = current + (rtl ? -1 : 1);
+              break;
+            case 'ArrowLeft':
+              next = current + (rtl ? 1 : -1);
+              break;
+            case 'Home':
+              next = 0;
+              break;
+            case 'End':
+              next = tabs.length - 1;
+              break;
+            default:
+              return;
+          }
+          event.preventDefault();
+          activate((next + tabs.length) % tabs.length, true);
+        });
+      }
+    </script>
   </body>
 </html>
