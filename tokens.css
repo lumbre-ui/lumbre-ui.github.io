@@ -20,13 +20,13 @@
   --lm-color-accent-600: #4666e0;
   --lm-color-accent-700: #3b56c4;
   --lm-color-success-fill: #1f9d74;
-  --lm-color-success-text: #0e7a57;
+  --lm-color-success-text: light-dark(#0e7a57, #52d1a4);
   --lm-color-success-dark: #52d1a4;
   --lm-color-warning-fill: #a86b00;
-  --lm-color-warning-text: #8a5a00;
+  --lm-color-warning-text: light-dark(#8a5a00, #f3c969);
   --lm-color-warning-dark: #f3c969;
   --lm-color-danger-fill: #c92a3a;
-  --lm-color-danger-text: #b42333;
+  --lm-color-danger-text: light-dark(#b42333, #ff7d8a);
   --lm-color-danger-dark: #ff7d8a;
   --lm-color-bg: light-dark(#f6f7f9, #0b0d12);
   --lm-color-surface: light-dark(#ffffff, #141821);
@@ -58,11 +58,8 @@
   --lm-color-on-accent: light-dark(#ffffff, #0b0d12);
   --lm-color-focus: light-dark(#4666e0, #9db9ff);
   --lm-color-success: light-dark(#1f9d74, #52d1a4);
-  --lm-color-success-text: light-dark(#0e7a57, #52d1a4);
   --lm-color-warning: light-dark(#a86b00, #f3c969);
-  --lm-color-warning-text: light-dark(#8a5a00, #f3c969);
   --lm-color-danger: light-dark(#c92a3a, #ff7d8a);
-  --lm-color-danger-text: light-dark(#b42333, #ff7d8a);
   --lm-color-chart-1: light-dark(#3b56c4, #9db9ff);
   --lm-color-chart-2: light-dark(#b45309, #f3c969);
   --lm-color-chart-3: light-dark(#0e7a57, #52d1a4);

@@ -34,12 +34,15 @@
         </svg>
         <span>Lumbre UI</span>
       </a>
-      <nav aria-label="Primary">
-        <a href="https://lumbre-ui.github.io/lumbre-ui/docs/">Docs</a>
-        <a href="https://lumbre-ui.github.io/lumbre-ui/docs#/components/button">Components</a>
-        <a href="https://github.com/lumbre-ui/lumbre-ui">GitHub</a>
-        <a href="https://www.npmjs.com/org/lumbre-ui">npm</a>
-      </nav>
+      <div class="header-tools">
+        <nav aria-label="Primary">
+          <a href="https://lumbre-ui.github.io/lumbre-ui/docs/">Docs</a>
+          <a href="https://lumbre-ui.github.io/lumbre-ui/docs#/components/button">Components</a>
+          <a href="https://github.com/lumbre-ui/lumbre-ui">GitHub</a>
+          <a href="https://www.npmjs.com/org/lumbre-ui">npm</a>
+        </nav>
+        <lm-switch id="theme-switch" class="theme-switch" label="Dark" size="sm"></lm-switch>
+      </div>
     </header>
 
     <main id="main">
@@ -60,10 +63,93 @@
           </a>
           <a class="button secondary" href="#install">Install</a>
         </div>
-        <p class="status">
-          <span class="status-dot" aria-hidden="true"></span>
-          Open source · MIT licensed · 86 components documented
-        </p>
+        <div class="status-row">
+          <lm-badge tone="success" variant="soft" pill>0.2.0 on npm</lm-badge>
+          <lm-badge tone="primary" variant="outline">86 components</lm-badge>
+          <span class="status-note">Open source · MIT licensed</span>
+        </div>
+      </section>
+
+      <section id="demo" class="section" aria-labelledby="demo-title">
+        <div class="section-heading">
+          <p class="eyebrow">Live components</p>
+          <h2 id="demo-title">The catalog, running on this page.</h2>
+          <p class="section-note">
+            Every control below is a real <code>&lt;lm-*&gt;</code> element bundled from the 0.2.0
+            packages and styled by the same tokens as the rest of the page.
+          </p>
+        </div>
+
+        <lm-tabs class="demo-tabs" selected="actions" label="Component examples">
+          <lm-tab name="actions">Actions</lm-tab>
+          <lm-tab name="forms">Forms</lm-tab>
+          <lm-tab name="feedback">Feedback</lm-tab>
+
+          <lm-panel slot="panel" name="actions">
+            <div class="demo-panel">
+              <p class="demo-hint">Buttons with variants, tones, icons, disabled and loading states.</p>
+              <div class="demo-row">
+                <lm-button>
+                  <lm-icon slot="icon-start" name="book-open"></lm-icon>
+                  Read the docs
+                </lm-button>
+                <lm-button variant="outline" tone="neutral">Outline</lm-button>
+                <lm-button variant="ghost">Ghost</lm-button>
+                <lm-button tone="success">Save</lm-button>
+                <lm-button tone="danger" variant="outline">Delete</lm-button>
+                <lm-button loading>Saving…</lm-button>
+                <lm-button disabled>Disabled</lm-button>
+                <lm-button id="open-dialog" variant="outline">
+                  <lm-icon slot="icon-start" name="info"></lm-icon>
+                  Open dialog
+                </lm-button>
+              </div>
+            </div>
+          </lm-panel>
+
+          <lm-panel slot="panel" name="forms">
+            <div class="demo-panel demo-form">
+              <lm-input
+                label="Email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                help-text="Form-associated, validated and themed."
+              ></lm-input>
+              <lm-switch
+                label="Product updates"
+                name="updates"
+                checked
+                help-text="A native switch built with ElementInternals."
+              ></lm-switch>
+            </div>
+          </lm-panel>
+
+          <lm-panel slot="panel" name="feedback">
+            <div class="demo-panel">
+              <lm-alert tone="success" heading="Tokens applied" dismissible>
+                Light and dark schemes are driven by the same semantic design tokens.
+              </lm-alert>
+              <div class="demo-row">
+                <lm-badge tone="primary">Primary</lm-badge>
+                <lm-badge tone="success" variant="solid">Success</lm-badge>
+                <lm-badge tone="warning" variant="outline" pill>Warning</lm-badge>
+                <lm-badge tone="danger">Danger</lm-badge>
+              </div>
+              <lm-progress label="Build progress" value="68" show-value></lm-progress>
+            </div>
+          </lm-panel>
+        </lm-tabs>
+
+        <lm-dialog id="demo-dialog" label="A Lumbre UI dialog">
+          <p>
+            The dialog uses the native <code>&lt;dialog&gt;</code> element with focus trapping,
+            scroll locking, Escape and backdrop dismissal.
+          </p>
+          <lm-input label="Project name" name="project" placeholder="Lumbre UI"></lm-input>
+          <lm-button slot="footer" id="close-dialog" variant="ghost">Close</lm-button>
+          <lm-button slot="footer" id="dialog-docs">Read dialog docs</lm-button>
+        </lm-dialog>
       </section>
 
       <section class="section" aria-labelledby="why">
@@ -72,54 +158,66 @@
           <h2 id="why">A component system, not a pile of widgets.</h2>
         </div>
         <div class="cards">
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">01</span>
-            <h3>Lit 3, open shadow DOM</h3>
+          <lm-card class="feature-card">
+            <div slot="header">
+              <span class="card-icon" aria-hidden="true">01</span>
+              <h3>Lit 3, open shadow DOM</h3>
+            </div>
             <p>
               Small custom elements with standard APIs, SSR smoke tests and no framework runtime
               hidden in the page.
             </p>
-          </article>
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">02</span>
-            <h3>Accessible by default</h3>
+          </lm-card>
+          <lm-card class="feature-card">
+            <div slot="header">
+              <span class="card-icon" aria-hidden="true">02</span>
+              <h3>Accessible by default</h3>
+            </div>
             <p>
               Keyboard paths, ARIA wiring and axe checks are part of the definition of done, not a
               follow-up ticket.
             </p>
-          </article>
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">03</span>
-            <h3>Tokens all the way down</h3>
+          </lm-card>
+          <lm-card class="feature-card">
+            <div slot="header">
+              <span class="card-icon" aria-hidden="true">03</span>
+              <h3>Tokens all the way down</h3>
+            </div>
             <p>
               Colors, spacing, radii and typography come from DTCG tokens with light and dark
               schemes out of the box.
             </p>
-          </article>
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">04</span>
-            <h3>React and Vue included</h3>
+          </lm-card>
+          <lm-card class="feature-card">
+            <div slot="header">
+              <span class="card-icon" aria-hidden="true">04</span>
+              <h3>React and Vue included</h3>
+            </div>
             <p>
               Wrappers are generated from the Custom Elements Manifest, so props, events and types
               stay in sync with the source.
             </p>
-          </article>
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">05</span>
-            <h3>Focused entry points</h3>
+          </lm-card>
+          <lm-card class="feature-card">
+            <div slot="header">
+              <span class="card-icon" aria-hidden="true">05</span>
+              <h3>Focused entry points</h3>
+            </div>
             <p>
               Import only what you render, for example
               <code>@lumbre-ui/components/button</code>, and keep bundles honest.
             </p>
-          </article>
-          <article class="card">
-            <span class="card-icon" aria-hidden="true">06</span>
-            <h3>Explicit responsive contracts</h3>
+          </lm-card>
+          <lm-card class="feature-card">
+            <div slot="header">
+              <span class="card-icon" aria-hidden="true">06</span>
+              <h3>Explicit responsive contracts</h3>
+            </div>
             <p>
               A documented viewport contract, container queries and logical properties instead of
               layout branching on window width.
             </p>
-          </article>
+          </lm-card>
         </div>
       </section>
 
@@ -130,36 +228,16 @@
         </div>
         <div class="install-grid">
           <div class="code-panel">
-            <div class="code-tabs" role="tablist" aria-label="Package manager">
-              <button
-                type="button"
-                class="code-tab"
-                role="tab"
-                id="pm-tab-bun"
-                aria-controls="pm-panel-bun"
-                aria-selected="true"
-                tabindex="0"
-              >
-                Bun
-              </button>
-              <button
-                type="button"
-                class="code-tab"
-                role="tab"
-                id="pm-tab-npm"
-                aria-controls="pm-panel-npm"
-                aria-selected="false"
-                tabindex="-1"
-              >
-                npm
-              </button>
-            </div>
-            <div role="tabpanel" id="pm-panel-bun" aria-labelledby="pm-tab-bun">
-              <pre><code>bun add @lumbre-ui/tokens @lumbre-ui/components</code></pre>
-            </div>
-            <div role="tabpanel" id="pm-panel-npm" aria-labelledby="pm-tab-npm" hidden>
-              <pre><code>npm install @lumbre-ui/tokens @lumbre-ui/components</code></pre>
-            </div>
+            <lm-tabs class="install-tabs" selected="bun" label="Package manager">
+              <lm-tab name="bun">Bun</lm-tab>
+              <lm-tab name="npm">npm</lm-tab>
+              <lm-panel slot="panel" name="bun">
+                <pre><code>bun add @lumbre-ui/components @lumbre-ui/core @lumbre-ui/tokens</code></pre>
+              </lm-panel>
+              <lm-panel slot="panel" name="npm">
+                <pre><code>npm install @lumbre-ui/components @lumbre-ui/core @lumbre-ui/tokens</code></pre>
+              </lm-panel>
+            </lm-tabs>
           </div>
           <div class="code-panel">
             <p class="code-label">Register the component</p>
@@ -263,50 +341,45 @@ import '@lumbre-ui/components/button';</code></pre>
       </nav>
     </footer>
 
-    <script>
-      for (const tablist of document.querySelectorAll('.code-tabs')) {
-        const tabs = [...tablist.querySelectorAll('[role="tab"]')];
-        const panelFor = (tab) => document.getElementById(tab.getAttribute('aria-controls'));
-        const activate = (index, focus = false) => {
-          tabs.forEach((tab, position) => {
-            const selected = position === index;
-            tab.setAttribute('aria-selected', String(selected));
-            tab.tabIndex = selected ? 0 : -1;
-            const panel = panelFor(tab);
-            if (panel) panel.hidden = !selected;
-          });
-          if (focus) tabs[index]?.focus();
-        };
-        tablist.addEventListener('click', (event) => {
-          const tab = event.target.closest('[role="tab"]');
-          if (tab) activate(tabs.indexOf(tab));
-        });
-        tablist.addEventListener('keydown', (event) => {
-          const tab = event.target.closest('[role="tab"]');
-          if (!tab) return;
-          const current = tabs.indexOf(tab);
-          const rtl = getComputedStyle(tablist).direction === 'rtl';
-          let next;
-          switch (event.key) {
-            case 'ArrowRight':
-              next = current + (rtl ? -1 : 1);
-              break;
-            case 'ArrowLeft':
-              next = current + (rtl ? 1 : -1);
-              break;
-            case 'Home':
-              next = 0;
-              break;
-            case 'End':
-              next = tabs.length - 1;
-              break;
-            default:
-              return;
-          }
-          event.preventDefault();
-          activate((next + tabs.length) % tabs.length, true);
-        });
+    <script type="module" src="./lumbre.js"></script>
+    <script type="module">
+      const root = document.documentElement;
+      const themeSwitch = document.getElementById('theme-switch');
+
+      const setTheme = (dark, persist = false) => {
+        root.dataset.lmTheme = dark ? 'dark' : 'light';
+        if (themeSwitch) themeSwitch.checked = dark;
+        if (!persist) return;
+        try {
+          localStorage.setItem('lm-theme', dark ? 'dark' : 'light');
+        } catch {
+          // Storage can be unavailable in restricted browsing contexts.
+        }
+      };
+
+      let storedTheme;
+      try {
+        storedTheme = localStorage.getItem('lm-theme');
+      } catch {
+        storedTheme = null;
       }
+      if (storedTheme === 'dark' || storedTheme === 'light') {
+        setTheme(storedTheme === 'dark');
+      } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        setTheme(true);
+      }
+
+      themeSwitch?.addEventListener('lm-change', (event) => {
+        setTheme(event.detail.checked, true);
+      });
+
+      const dialog = document.getElementById('demo-dialog');
+      document.getElementById('open-dialog')?.addEventListener('click', () => dialog?.show());
+      document.getElementById('close-dialog')?.addEventListener('click', () => dialog?.hide());
+      document.getElementById('dialog-docs')?.addEventListener('click', () => {
+        dialog?.hide();
+        window.location.href = 'https://lumbre-ui.github.io/lumbre-ui/docs#/components/dialog';
+      });
     </script>
   </body>
 </html>
